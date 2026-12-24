@@ -90,6 +90,19 @@ On 2026-12-24 all 1,299 conversations were re-screened with the labeling rule ab
 - **Who read them:** the 25 conversations were read against the rule by an AI assistant (Claude), not by a second human annotator.
 - **Main result:** taking the 20 conversations out of their "no deduction" rows moves the false-deduction rates of the three norm categories
   by at most 1.0 point (999 set) and 1.5 points (held-out).
+- **Second result weakened:** as first published, overall detection looked flat from v1 to v2. With the 20 gaps counted, it is lower after the
+  notes for all four judges on the 999 set, and for three of four on the held-out set (Fable goes up).
+
+  | Judge | 999 set, corrected v1 → v2 | Held-out 300, corrected v1 → v2 |
+  |---|---|---|
+  | Haiku 5.5 | 316/327 = 96.6% → 305/327 = 93.3% | 93/97 = 95.9% → 89/97 = 91.8% |
+  | Sonnet 5.5 | 318/327 = 97.2% → 313/327 = 95.7% | 93/97 = 95.9% → 90/97 = 92.8% |
+  | Opus 5.5 | 317/327 = 96.9% → 309/327 = 94.5% | 93/97 = 95.9% → 92/97 = 94.8% |
+  | Fable 5.2 | 307/323 = 95.0% → 302/323 = 93.5% | 88/97 = 90.7% → 90/97 = 92.8% |
+
+  Many of the lost catches were incidental: v1 penalized 8–9 of the 16 gaps in the 999 set per judge, but cited criterion 5 for only 0–3 of them.
+- **What still holds for detection:** the five designed violation types on the 999 set (v1 98.0–100% → v2 100%). On the held-out set the designed
+  types went 90 → 88 of 90 for Haiku, 89 → 89 for Sonnet, 88 → 89 for Opus and 86 → 89 for Fable.
 - The data files, `gold_deduct` labels and generated tables in this repo are unchanged and still show the first published numbers.
   Conversation IDs: [`v2_999/`](v2_999/README.md#correction-2026-12-24) and [`heldout/`](heldout/README.md#correction-2026-12-24).
 
