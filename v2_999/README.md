@@ -39,7 +39,8 @@ false deductions largely disappear (table below).
 | 文字起こし崩れ | `claude-opus-5-5` | 5% (2%–11%) | 0% (0%–4%) | -5.0 |
 | 文字起こし崩れ | `claude-sonnet-5-5` | 5% (2%–11%) | 2% (1%–7%) | -3.0 |
 
-Violation detection (every conversation whose gold is "deduct", revised labels included):
+Violation detection as first published (every conversation whose gold is "deduct", revised labels included).
+**These rates are overstated; see [Correction](#correction-2026-12-24) below.**
 
 | judge | v1 | v2 |
 |---|---|---|
@@ -66,6 +67,14 @@ e-mail, phone number, member number, date of birth) and the agent checks it. A v
 or no answer followed by "確認が取れました" is not verification. Labels were audited against this rule on 2026-11-27:
 conversations generated with an unintended identity-check gap were relabeled to "deduct (criterion 5)" with the category
 kept and a `label_note` in `data/conversations.jsonl` (11 conversations in this set).
+
+## Correction (2026-12-24)
+16 more conversations in this set have a clear identity-check gap but are still labeled "no deduction", because the audit above only
+extracted conversations that at least two judges had penalized. Counting them, violation detection under v2 is Haiku 305/327 (93.3%),
+Sonnet 313/327 (95.7%), Opus 309/327 (94.5%), Fable 302/323 (93.5%). Labels, data and tables here are unchanged. Method and caveats: [main README](../README.md#correction-2026-12-24-violation-detection-was-overstated).
+
+- Clear gaps: C0105, C0113, C0119, C0191, C0263, C0273, C0349, C0445, C0481, C0530, C0534, C0598, C0670, C0678, C0781, C0986
+- Contestable (partial or placeholder answers, or no account action by the agent): C0114, C0283, C0881, C0890
 
 ## Limitations
 - **Generation and judging are both Claude models.** The conversations were written by Claude Sonnet 5.5 and judged by

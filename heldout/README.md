@@ -36,6 +36,14 @@ under criterion 5 in v2 while the gold was "no deduction" was extracted and revi
 Relabeled to "deduct (criterion 5)" with the category kept and a `label_note`: H0110, H0158, H0200 (3 of 300, 1.0%).
 H0220 (registered phone number only, no name) stays "deduct". The tables use the audited labels.
 
+## Correction (2026-12-24)
+
+4 more conversations in this set have a clear identity-check gap but are still labeled "no deduction": H0010, H0163, H0174, H0175
+(contestable: H0239, where the customer says "name" without giving one). Nearly all judges had passed them, so the audit above did not extract them.
+Counting the 4, violation detection under v2 is Haiku 89/97 (91.8%), Sonnet 90/97 (92.8%), Opus 92/97 (94.8%), Fable 90/97 (92.8%),
+instead of 95.7 / 95.7 / 98.9 / 96.8%. Labels, data and tables here are unchanged.
+Method and caveats: [main README](../README.md#correction-2026-12-24-violation-detection-was-overstated).
+
 ## Caveats
 
 - Same author and same case-type design as the 999 set, so not fully independent.
